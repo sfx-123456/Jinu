@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4A1638;--plum2:#6B2552;--stone:#EFE4CC;--gold:#C9A227;--ink:#22101C;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--stone);color:var(--ink);line-height:1.6}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--plum);color:var(--stone);padding:56px 0 64px}
+header h1{font-size:clamp(2.2rem,7vw,3.6rem);max-width:12ch}
+header p{margin-top:14px;max-width:46ch;opacity:.9}
+.prices{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.prices div{border-left:3px solid var(--gold);padding-left:12px}
+.prices b{font-family:"Young Serif",serif;font-size:1.8rem;font-weight:400;display:block}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-32px}
+.photos img{width:100%;height:340px;object-fit:cover;border-radius:6px;border:4px solid var(--white)}
+section{padding:48px 0}
+h2{font-size:2rem;margin-bottom:20px;color:var(--plum)}
+form{background:var(--white);padding:24px;border-radius:6px;display:grid;gap:16px;max-width:520px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,select{font:inherit;padding:12px;border:1.5px solid #cbb9a8;border-radius:4px;background:#fff}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;font-weight:600}
+.check input{width:20px;height:20px}
+.total{font-family:"Young Serif",serif;font-size:1.6rem;color:var(--plum)}
+button{font:inherit;font-weight:600;background:var(--plum);color:var(--white);border:0;padding:14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--plum2)}
+.contact{display:flex;gap:12px;flex-wrap:wrap}
+.contact a{color:var(--white);background:var(--ink);padding:12px 18px;border-radius:4px;text-decoration:none;font-weight:600}
+.contact a.wa{background:#1d7a4a}
+.contact a.ig{background:var(--plum2)}
+.msg{font-size:.9rem;color:#9b1c1c}
+footer{background:var(--ink);color:var(--stone);padding:20px 0;font-size:.9rem}
+@media(max-width:600px){.photos img{height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Book a room by the hour</h1>
+    <p>Pick a time, choose 1 or 2 hours, add AC if you want it, and confirm on WhatsApp.</p>
+    <div class="prices">
+      <div><b>₹500</b>1 hour</div>
+      <div><b>₹1000</b>2 hours</div>
+      <div><b>+₹200</b>AC room</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap photos">
+  <img src="photo1.png" alt="Photo at a stone mandapam">
+  <img src="photo2.png" alt="Photo under a tree">
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Book your room</h2>
+    <form id="bookForm">
+      <label>Your name<input type="text" id="name" required></label>
+      <label>Phone number<input type="tel" id="phone" required></label>
+      <label>Date<input type="date" id="date" required></label>
+      <label>Start time<input type="time" id="time" required></label>
+      <label>How long
+        <select id="hours">
+          <option value="1">1 hour – ₹500</option>
+          <option value="2">2 hours – ₹1000</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="ac"> Add AC (+₹200)</label>
+      <div>Total: <span class="total" id="total">₹500</span></div>
+      <p class="msg" id="msg"></p>
+      <button type="submit">Book on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="tel:+917592051013">Call 7592051013</a>
+      <a class="wa" href="https://wa.me/917592051013" target="_blank">WhatsApp</a>
+      <a class="ig" href="https://www.instagram.com/_.alf_xz._" target="_blank">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Room Booking · Ph: 7592051013</div></footer>
+
+<script>
+var PRICES = { 1: 500, 2: 1000 };
+var AC_PRICE = 200;
+var PHONE = "917592051013";
+
+function getTotal() {
+  var h = document.getElementById("hours").value;
+  var ac = document.getElementById("ac").checked;
+  return PRICES[h] + (ac ? AC_PRICE : 0);
+}
+function showTotal() {
+  document.getElementById("total").textContent = "₹" + getTotal();
+}
+document.getElementById("hours").addEventListener("change", showTotal);
+document.getElementById("ac").addEventListener("change", showTotal);
+
+// Stop past dates
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+document.getElementById("bookForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var date = document.getElementById("date").value;
+  var time = document.getElementById("time").value;
+  var hours = document.getElementById("hours").value;
+  var ac = document.getElementById("ac").checked;
+  var msg = document.getElementById("msg");
+
+  if (!/^[0-9+ ]{10,14}$/.test(phone)) {
+    msg.textContent = "Enter a valid phone number (10 digits).";
+    return;
+  }
+  msg.textContent = "";
+
+  var text = "Room booking request%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Phone: " + encodeURIComponent(phone) + "%0A" +
+    "Date: " + date + "%0A" +
+    "Time: " + time + "%0A" +
+    "Duration: " + hours + " hour(s)%0A" +
+    "AC: " + (ac ? "Yes" : "No") + "%0A" +
+    "Total: Rs " + getTotal();
+
+  window.open("https://wa.me/" + PHONE + "?text=" + text, "_blank");
+});
+</script>
+</body>
+</html>
